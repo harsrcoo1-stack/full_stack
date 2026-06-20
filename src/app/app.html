@@ -349,7 +349,11 @@
 <nav>
   <a routerLink="/services" routerLinkActive="Active">Services</a>
 </nav> -->
-<app-navbar></app-navbar>
-<main>
-<router-outlet></router-outlet>
+@if (!isLoginPage()) {
+  <app-navbar></app-navbar>
+}
+
+<main class="main-content">
+  <!-- Angular dynamically inserts your pages here -->
+  <router-outlet></router-outlet>
 </main>
